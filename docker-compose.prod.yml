@@ -1,0 +1,31 @@
+# Pemasangan produksi: HTTPS automatik (Caddy), pangkalan data tidak didedahkan ke luar.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yvatm
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?tetapkan DB_PASSWORD dalam .env}
+      POSTGRES_DB: yvatm
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://yvatm:${DB_PASSWORD}@db:5432/yvatm
+      SESSION_SECRET: ${SESSION_SECRET:?tetapkan SESSION_SECRET dalam .env}
+      STORAGE_DIR: /data/storage
+    volumes: ["files:/data/storage"]
+    depends_on: [db]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?tetapkan DOMAIN dalam .env}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddydata:/data"]
+    depends_on: [app]
+volumes:
+  pgdata:
+  files:
+  caddydata:

@@ -1,0 +1,309 @@
+{
+  "kod": "bmj_pesara",
+  "awalan": "BMJ01",
+  "nama": "Bantuan Mengurus Jenazah (Pesara Berpencen)",
+  "ringkasan": "Veteran ATM berpencen meninggal dunia (BMJ 01)",
+  "sumber": "Borang BMJ 01 (Lampiran 1), Jabatan Hal Ehwal Veteran",
+  "jumlahBantuan": 3000,
+  "medan": [
+    {
+      "id": "nama_pemohon",
+      "label": "Nama anda seperti dalam kad pengenalan",
+      "jenis": "teks"
+    },
+    {
+      "id": "mykad_pemohon",
+      "label": "No. kad pengenalan anda",
+      "jenis": "mykad"
+    },
+    {
+      "id": "pertalian",
+      "label": "Siapakah anda kepada pesara yang meninggal dunia?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "balu_duda",
+          "label": "Balu atau duda pesara"
+        },
+        {
+          "nilai": "anak",
+          "label": "Anak pesara"
+        },
+        {
+          "nilai": "ibu_bapa",
+          "label": "Ibu atau bapa pesara"
+        },
+        {
+          "nilai": "saudara",
+          "label": "Adik-beradik atau saudara-mara"
+        },
+        {
+          "nilai": "lain",
+          "label": "Orang atau agensi yang menguruskan jenazah"
+        }
+      ]
+    },
+    {
+      "id": "jantina",
+      "label": "Jantina anda",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "lelaki",
+          "label": "Lelaki"
+        },
+        {
+          "nilai": "perempuan",
+          "label": "Perempuan"
+        }
+      ]
+    },
+    {
+      "id": "umur_pemohon",
+      "label": "Umur anda",
+      "jenis": "nombor",
+      "min": 0,
+      "max": 120
+    },
+    {
+      "id": "alamat",
+      "label": "Alamat surat-menyurat terkini",
+      "jenis": "teks"
+    },
+    {
+      "id": "telefon",
+      "label": "No. telefon yang boleh dihubungi",
+      "jenis": "telefon"
+    },
+    {
+      "id": "emel",
+      "label": "Alamat emel (jika ada)",
+      "jenis": "emel",
+      "wajib": false
+    },
+    {
+      "id": "cara_bayaran",
+      "label": "Bagaimana anda mahu menerima bayaran?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "cek_ambil",
+          "label": "Cek, ambil sendiri"
+        },
+        {
+          "nilai": "cek_pos",
+          "label": "Cek, melalui pos"
+        },
+        {
+          "nilai": "kredit_bank",
+          "label": "Kredit terus ke akaun bank"
+        }
+      ]
+    },
+    {
+      "id": "nama_gemulah",
+      "label": "Nama penuh pesara yang meninggal dunia",
+      "jenis": "teks"
+    },
+    {
+      "id": "no_tentera_gemulah",
+      "label": "No. tentera pesara",
+      "jenis": "teks"
+    },
+    {
+      "id": "pangkat_terakhir",
+      "label": "Pangkat terakhir pesara",
+      "jenis": "teks"
+    },
+    {
+      "id": "umur_gemulah",
+      "label": "Umur pesara semasa meninggal dunia",
+      "jenis": "nombor",
+      "min": 0,
+      "max": 130
+    },
+    {
+      "id": "tarikh_meninggal",
+      "label": "Tarikh pesara meninggal dunia",
+      "jenis": "tarikh"
+    },
+    {
+      "id": "berpencen",
+      "label": "Adakah pesara menerima pencen?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "ya",
+          "label": "Ya"
+        },
+        {
+          "nilai": "tidak",
+          "label": "Tidak"
+        }
+      ]
+    },
+    {
+      "id": "ada_balu",
+      "label": "Adakah pesara meninggalkan balu atau isteri yang masih hidup?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "ya",
+          "label": "Ya"
+        },
+        {
+          "nilai": "tidak",
+          "label": "Tidak"
+        }
+      ]
+    },
+    {
+      "id": "waris_lain_tidak_menuntut",
+      "label": "Adakah terdapat waris lain yang tidak menuntut bantuan ini?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "ya",
+          "label": "Ya"
+        },
+        {
+          "nilai": "tidak",
+          "label": "Tidak"
+        }
+      ],
+      "tunjukJika": {
+        "pertalian": "saudara"
+      }
+    },
+    {
+      "id": "perakuan",
+      "label": "Saya memperakui semua butir dan dokumen yang dilampirkan adalah betul.",
+      "jenis": "perakuan"
+    }
+  ],
+  "dokumen": {
+    "sijil_mati": "Salinan sijil mati pesara atau permit penguburan",
+    "mykad_pemohon": "Salinan kad pengenalan anda",
+    "kad_bekas_tentera": "Salinan buku perkhidmatan atau Kad Bekas Tentera pesara",
+    "akuan_bersumpah": "Surat akuan bersumpah",
+    "akaun_bank": "Salinan akaun bank anda (nama seperti dalam kad pengenalan)",
+    "sijil_nikah": "Salinan sijil nikah (jika tiada, dapatkan pengesahan di Pejabat Agama Islam atau Mahkamah Sivil)",
+    "sijil_lahir": "Salinan sijil kelahiran anda",
+    "sijil_mati_ibu": "Salinan sijil kematian ibu (atau surat cerai)",
+    "surat_tidak_menuntut": "Surat pengesahan daripada pihak yang tidak menuntut"
+  },
+  "peraturan": [
+    {
+      "jika": {},
+      "wajibDokumen": [
+        "sijil_mati",
+        "mykad_pemohon",
+        "kad_bekas_tentera",
+        "akuan_bersumpah"
+      ]
+    },
+    {
+      "jika": {
+        "cara_bayaran": "kredit_bank"
+      },
+      "wajibDokumen": [
+        "akaun_bank"
+      ]
+    },
+    {
+      "jika": {
+        "pertalian": "balu_duda"
+      },
+      "wajibDokumen": [
+        "sijil_nikah"
+      ]
+    },
+    {
+      "jika": {
+        "pertalian": "anak"
+      },
+      "wajibDokumen": [
+        "sijil_lahir",
+        "sijil_mati_ibu"
+      ]
+    },
+    {
+      "jika": {
+        "pertalian": "saudara"
+      },
+      "wajibDokumen": [
+        "sijil_lahir",
+        "sijil_mati_ibu"
+      ]
+    },
+    {
+      "jika": {
+        "waris_lain_tidak_menuntut": "ya"
+      },
+      "wajibDokumen": [
+        "surat_tidak_menuntut"
+      ]
+    }
+  ],
+  "kelayakan": [
+    {
+      "jika": {
+        "tarikh_meninggal": {
+          "sebelum": "2010-10-15"
+        }
+      },
+      "mesej": "Kematian sebelum 15 Oktober 2010 tidak tertakluk kepada bantuan ini."
+    },
+    {
+      "jika": {
+        "tarikh_meninggal": {
+          "lewatTahun": 1
+        }
+      },
+      "mesej": "Tuntutan mesti dibuat dalam tempoh 1 tahun dari tarikh kematian."
+    },
+    {
+      "jika": {
+        "berpencen": "tidak"
+      },
+      "mesej": "Bantuan ini hanya untuk veteran berpencen. Bagi veteran tidak berpencen, sila mohon Khairat Kematian melalui Yayasan Veteran ATM."
+    },
+    {
+      "jika": {
+        "ada_balu": "ya",
+        "pertalian": "anak"
+      },
+      "mesej": "Jika pesara meninggalkan balu, bayaran dibuat kepada balu yang menanggung perbelanjaan jenazah."
+    },
+    {
+      "jika": {
+        "ada_balu": "ya",
+        "pertalian": "ibu_bapa"
+      },
+      "mesej": "Jika pesara meninggalkan balu, bayaran dibuat kepada balu yang menanggung perbelanjaan jenazah."
+    },
+    {
+      "jika": {
+        "ada_balu": "ya",
+        "pertalian": "saudara"
+      },
+      "mesej": "Jika pesara meninggalkan balu, bayaran dibuat kepada balu yang menanggung perbelanjaan jenazah."
+    },
+    {
+      "jika": {
+        "ada_balu": "ya",
+        "pertalian": "lain"
+      },
+      "mesej": "Jika pesara meninggalkan balu, bayaran dibuat kepada balu yang menanggung perbelanjaan jenazah."
+    },
+    {
+      "jika": {
+        "pertalian": "anak",
+        "umur_pemohon": {
+          "kurangDari": 19
+        }
+      },
+      "mesej": "Anak bawah 18 tahun dibayar melalui penjaga. Sila minta penjaga memohon."
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "kod": "bmj_pasangan",
+  "awalan": "BMJ02",
+  "nama": "Bantuan Mengurus Jenazah (Pasangan Veteran)",
+  "ringkasan": "Isteri atau suami veteran ATM meninggal dunia (BMJ 02)",
+  "sumber": "Borang BMJ 02-Pin.2026, Yayasan Veteran ATM",
+  "jumlahBantuan": 1500,
+  "medan": [
+    {
+      "id": "nama_pemohon",
+      "label": "Nama anda seperti dalam kad pengenalan",
+      "jenis": "teks"
+    },
+    {
+      "id": "mykad_pemohon",
+      "label": "No. kad pengenalan anda",
+      "jenis": "mykad"
+    },
+    {
+      "id": "no_tentera",
+      "label": "No. tentera anda (jika anda bekas tentera)",
+      "jenis": "teks",
+      "wajib": false
+    },
+    {
+      "id": "alamat",
+      "label": "Alamat surat-menyurat terkini",
+      "jenis": "teks"
+    },
+    {
+      "id": "telefon",
+      "label": "No. telefon yang boleh dihubungi",
+      "jenis": "telefon"
+    },
+    {
+      "id": "emel",
+      "label": "Alamat emel (jika ada)",
+      "jenis": "emel",
+      "wajib": false
+    },
+    {
+      "id": "nama_gemulah",
+      "label": "Nama penuh pasangan yang meninggal dunia",
+      "jenis": "teks"
+    },
+    {
+      "id": "mykad_gemulah",
+      "label": "No. kad pengenalan pasangan yang meninggal dunia",
+      "jenis": "mykad"
+    },
+    {
+      "id": "tarikh_meninggal",
+      "label": "Tarikh meninggal dunia",
+      "jenis": "tarikh"
+    },
+    {
+      "id": "kahwin_perkhidmatan",
+      "label": "Adakah perkahwinan itu berlaku semasa veteran masih dalam perkhidmatan?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "ya",
+          "label": "Ya"
+        },
+        {
+          "nilai": "tidak",
+          "label": "Tidak"
+        }
+      ]
+    },
+    {
+      "id": "veteran_hidup",
+      "label": "Adakah veteran ATM (pasangan arwah) masih hidup?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "ya",
+          "label": "Ya"
+        },
+        {
+          "nilai": "tidak",
+          "label": "Tidak"
+        }
+      ]
+    },
+    {
+      "id": "pertalian",
+      "label": "Siapakah anda?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "veteran",
+          "label": "Veteran ATM (duda atau balu)"
+        },
+        {
+          "nilai": "anak",
+          "label": "Anak veteran berumur 18 tahun ke atas yang menguruskan jenazah"
+        },
+        {
+          "nilai": "penjaga",
+          "label": "Penjaga kepada anak veteran bawah 18 tahun"
+        }
+      ]
+    },
+    {
+      "id": "perakuan",
+      "label": "Saya memperakui semua butir dan dokumen yang dilampirkan adalah betul.",
+      "jenis": "perakuan"
+    }
+  ],
+  "dokumen": {
+    "sijil_mati": "Salinan sijil mati pasangan atau permit penguburan",
+    "kad_bekas_tentera": "Salinan Kad Bekas Tentera atau Buku Pengakuan Perkhidmatan (setiap muka surat)",
+    "mykad_pemohon": "Salinan kad pengenalan anda",
+    "sijil_nikah": "Salinan sijil nikah (bukti pertalian pasangan)",
+    "surat_beranak": "Salinan surat beranak anak (bukti pertalian anak dengan arwah)",
+    "akaun_bank": "Salinan akaun bank anda",
+    "akuan_bersumpah": "Surat akuan bersumpah (Kembaran A)"
+  },
+  "peraturan": [
+    {
+      "jika": {},
+      "wajibDokumen": [
+        "sijil_mati",
+        "kad_bekas_tentera",
+        "mykad_pemohon",
+        "akaun_bank",
+        "akuan_bersumpah"
+      ]
+    },
+    {
+      "jika": {
+        "pertalian": "veteran"
+      },
+      "wajibDokumen": [
+        "sijil_nikah"
+      ]
+    },
+    {
+      "jika": {
+        "pertalian": "anak"
+      },
+      "wajibDokumen": [
+        "surat_beranak"
+      ]
+    },
+    {
+      "jika": {
+        "pertalian": "penjaga"
+      },
+      "wajibDokumen": [
+        "surat_beranak"
+      ]
+    }
+  ],
+  "kelayakan": [
+    {
+      "jika": {
+        "tarikh_meninggal": {
+          "sebelum": "2010-10-10"
+        }
+      },
+      "mesej": "Kematian sebelum 10 Oktober 2010 tidak tertakluk kepada bantuan ini."
+    },
+    {
+      "jika": {
+        "tarikh_meninggal": {
+          "lewatTahun": 1
+        }
+      },
+      "mesej": "Tuntutan mesti dibuat dalam tempoh 1 tahun dari tarikh kematian."
+    },
+    {
+      "jika": {
+        "kahwin_perkhidmatan": "tidak"
+      },
+      "mesej": "Bantuan hanya untuk pasangan yang dikahwini semasa veteran dalam perkhidmatan."
+    },
+    {
+      "jika": {
+        "veteran_hidup": "ya",
+        "pertalian": "anak"
+      },
+      "mesej": "Jika veteran masih hidup, bayaran dibuat kepada veteran. Veteran perlu memohon."
+    },
+    {
+      "jika": {
+        "veteran_hidup": "ya",
+        "pertalian": "penjaga"
+      },
+      "mesej": "Jika veteran masih hidup, bayaran dibuat kepada veteran. Veteran perlu memohon."
+    },
+    {
+      "jika": {
+        "veteran_hidup": "tidak",
+        "pertalian": "veteran"
+      },
+      "mesej": "Jika veteran tidak lagi hidup, bayaran dibuat kepada anak berumur 18 tahun ke atas, atau penjaga bagi anak bawah 18 tahun."
+    }
+  ]
+}
