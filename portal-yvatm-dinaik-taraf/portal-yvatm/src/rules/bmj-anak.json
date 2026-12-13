@@ -1,0 +1,229 @@
+{
+  "kod": "bmj_anak",
+  "nama": "Bantuan Mengurus Jenazah (Anak Veteran)",
+  "sumber": "Borang BMJ 03-Pin.2026, Yayasan Veteran ATM",
+  "jumlahBantuan": 1500,
+  "medan": [
+    {
+      "id": "nama_pemohon",
+      "label": "Nama anda seperti dalam kad pengenalan",
+      "jenis": "teks"
+    },
+    {
+      "id": "mykad_pemohon",
+      "label": "No. kad pengenalan anda",
+      "jenis": "mykad"
+    },
+    {
+      "id": "no_tentera",
+      "label": "No. tentera anda (jika anda bekas tentera)",
+      "jenis": "teks",
+      "wajib": false
+    },
+    {
+      "id": "alamat",
+      "label": "Alamat surat-menyurat terkini",
+      "jenis": "teks"
+    },
+    {
+      "id": "telefon",
+      "label": "No. telefon yang boleh dihubungi",
+      "jenis": "telefon"
+    },
+    {
+      "id": "emel",
+      "label": "Alamat emel (jika ada)",
+      "jenis": "emel",
+      "wajib": false
+    },
+    {
+      "id": "pertalian",
+      "label": "Siapakah anda kepada anak yang meninggal dunia?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "veteran",
+          "label": "Veteran ATM (ibu atau bapa)"
+        },
+        {
+          "nilai": "pasangan_veteran",
+          "label": "Pasangan veteran ATM"
+        },
+        {
+          "nilai": "penjaga",
+          "label": "Penjaga yang menguruskan kematian"
+        }
+      ]
+    },
+    {
+      "id": "nama_gemulah",
+      "label": "Nama penuh anak yang meninggal dunia",
+      "jenis": "teks"
+    },
+    {
+      "id": "mykad_gemulah",
+      "label": "No. kad pengenalan anak",
+      "jenis": "mykad"
+    },
+    {
+      "id": "tarikh_meninggal",
+      "label": "Tarikh anak meninggal dunia",
+      "jenis": "tarikh"
+    },
+    {
+      "id": "hubungan_anak",
+      "label": "Anak ini ialah:",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "sah",
+          "label": "Anak daripada pasangan yang dikahwini semasa dalam perkhidmatan"
+        },
+        {
+          "nilai": "diwartakan",
+          "label": "Anak tiri atau anak angkat yang diwartakan dalam buku perkhidmatan"
+        },
+        {
+          "nilai": "lain",
+          "label": "Lain-lain"
+        }
+      ]
+    },
+    {
+      "id": "umur_anak",
+      "label": "Umur anak semasa meninggal dunia",
+      "jenis": "nombor",
+      "min": 0,
+      "max": 60
+    },
+    {
+      "id": "oku",
+      "label": "Adakah anak diiktiraf sebagai OKU sebelum berusia 18 tahun?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "ya",
+          "label": "Ya"
+        },
+        {
+          "nilai": "tidak",
+          "label": "Tidak"
+        }
+      ]
+    },
+    {
+      "id": "masih_belajar",
+      "label": "Adakah anak masih belajar semasa meninggal dunia?",
+      "jenis": "pilihan",
+      "pilihan": [
+        {
+          "nilai": "ya",
+          "label": "Ya"
+        },
+        {
+          "nilai": "tidak",
+          "label": "Tidak"
+        }
+      ],
+      "tunjukJika": {
+        "umur_anak": {
+          "lebihDari": 18
+        },
+        "oku": "tidak"
+      }
+    },
+    {
+      "id": "perakuan",
+      "label": "Saya memperakui semua butir dan dokumen yang dilampirkan adalah betul.",
+      "jenis": "perakuan"
+    }
+  ],
+  "dokumen": {
+    "sijil_mati": "Salinan sijil mati atau permit penguburan anak",
+    "kad_bekas_tentera": "Salinan Kad Bekas Tentera atau Buku Pengakuan Perkhidmatan (setiap muka surat)",
+    "mykad_pemohon": "Salinan kad pengenalan anda",
+    "akaun_bank": "Salinan akaun bank anda",
+    "sijil_lahir": "Salinan sijil kelahiran anak",
+    "akuan_bersumpah": "Surat akuan bersumpah (Kembaran A)",
+    "akuan_belajar": "Salinan akuan belajar anak",
+    "kad_oku": "Salinan kad OKU anak (Jabatan Kebajikan Masyarakat)"
+  },
+  "peraturan": [
+    {
+      "jika": {},
+      "wajibDokumen": [
+        "sijil_mati",
+        "kad_bekas_tentera",
+        "mykad_pemohon",
+        "akaun_bank",
+        "sijil_lahir",
+        "akuan_bersumpah"
+      ]
+    },
+    {
+      "jika": {
+        "umur_anak": {
+          "lebihDari": 18
+        },
+        "masih_belajar": "ya",
+        "oku": "tidak"
+      },
+      "wajibDokumen": [
+        "akuan_belajar"
+      ]
+    },
+    {
+      "jika": {
+        "oku": "ya"
+      },
+      "wajibDokumen": [
+        "kad_oku"
+      ]
+    }
+  ],
+  "kelayakan": [
+    {
+      "jika": {
+        "tarikh_meninggal": {
+          "sebelum": "2010-10-10"
+        }
+      },
+      "mesej": "Kematian sebelum 10 Oktober 2010 tidak tertakluk kepada bantuan ini."
+    },
+    {
+      "jika": {
+        "tarikh_meninggal": {
+          "lewatTahun": 1
+        }
+      },
+      "mesej": "Permohonan mesti dibuat dalam tempoh 1 tahun dari tarikh kematian."
+    },
+    {
+      "jika": {
+        "hubungan_anak": "lain"
+      },
+      "mesej": "Bantuan hanya untuk anak daripada pasangan yang dikahwini semasa dalam perkhidmatan, atau anak yang diwartakan dalam buku perkhidmatan."
+    },
+    {
+      "jika": {
+        "oku": "tidak",
+        "umur_anak": {
+          "lebihDari": 21
+        }
+      },
+      "mesej": "Bantuan hanya untuk anak berumur 18 tahun ke bawah, atau 21 tahun jika masih belajar."
+    },
+    {
+      "jika": {
+        "oku": "tidak",
+        "umur_anak": {
+          "lebihDari": 18
+        },
+        "masih_belajar": "tidak"
+      },
+      "mesej": "Anak berumur lebih 18 tahun layak hanya jika masih belajar (sehingga 21 tahun)."
+    }
+  ],
+  "awalan": "BMJ03",
+  "ringkasan": "Anak veteran ATM meninggal dunia (BMJ 03)"
+}
